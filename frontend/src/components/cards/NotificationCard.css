@@ -1,0 +1,119 @@
+.notification-card {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  transition: all var(--transition-fast);
+}
+
+.notification-card.unread {
+  background: var(--bg-surface-hover);
+  border-left: 4px solid var(--primary);
+}
+
+.notification-card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.notification-details {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  flex-grow: 1;
+}
+
+.noti-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.icon-status {
+  color: var(--success);
+}
+
+.icon-alert {
+  color: var(--info);
+}
+
+.icon-system {
+  color: var(--warning);
+}
+
+.notification-text h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.notification-text p {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.notification-time {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: block;
+  margin-top: var(--space-xs);
+}
+
+.notification-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.noti-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  transition: all var(--transition-fast);
+}
+
+.noti-action-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--primary);
+}
+
+.action-read {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 6px 10px;
+  background: var(--primary-glow);
+  color: var(--primary);
+  border-color: transparent;
+}
+
+.action-read:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.noti-action-btn.action-delete:hover {
+  color: var(--error);
+  border-color: var(--error);
+}
+
+@media (max-width: 600px) {
+  .notification-card-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+  
+  .notification-actions {
+    align-self: flex-end;
+  }
+}

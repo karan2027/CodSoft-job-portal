@@ -1,0 +1,208 @@
+.landing-page {
+  padding-top: var(--navbar-height);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxl);
+}
+
+.hero-section {
+  padding: var(--space-xxl) var(--space-lg);
+  background: radial-gradient(circle at top right, var(--primary-glow) 0%, transparent 40%);
+  text-align: center;
+}
+
+.hero-container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: var(--primary-glow);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero-title {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.hero-search-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 720px;
+  padding: var(--space-sm);
+  border-radius: var(--radius-lg);
+  margin-top: var(--space-lg);
+}
+
+.search-input-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 1;
+  padding: 0 var(--space-sm);
+}
+
+.search-icon {
+  color: var(--text-muted);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.search-input-group input {
+  width: 100%;
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+.search-input-group input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--border);
+}
+
+.hero-search-btn {
+  padding: 12px 24px;
+  color: white;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Stats Section */
+.stats-section {
+  padding: 0 var(--space-lg);
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.stat-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  justify-content: center;
+}
+
+.stat-icon {
+  font-size: 28px;
+  color: var(--primary);
+}
+
+.stat-text h3 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.stat-text p {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Featured Jobs Section */
+.featured-jobs-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.section-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.section-header h2 {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.section-header p {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.featured-jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.view-all-jobs-cta {
+  display: flex;
+  justify-content: center;
+}
+
+.loading-placeholder, .empty-placeholder {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--space-xl);
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 32px;
+  }
+  
+  .hero-search-bar {
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md);
+  }
+  
+  .search-divider {
+    display: none;
+  }
+  
+  .hero-search-btn {
+    width: 100%;
+  }
+  
+  .stats-container {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  
+  .featured-jobs-grid {
+    grid-template-columns: 1fr;
+  }
+}

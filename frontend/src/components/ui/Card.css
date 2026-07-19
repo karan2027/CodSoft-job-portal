@@ -1,0 +1,11 @@
+.ui-card {
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-normal);
+}
+
+.ui-card.hover-effect:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px -4px rgba(17, 24, 39, 0.08), 0 4px 12px -2px rgba(17, 24, 39, 0.04);
+  border-color: var(--primary);
+}

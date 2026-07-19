@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Fonts */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  /* HSL Colors */
+  --primary-hue: 224;
+  --primary-saturation: 85%;
+  --primary-lightness: 58%;
+
+  --primary: HSL(var(--primary-hue), var(--primary-saturation), var(--primary-lightness));
+  --primary-hover: HSL(var(--primary-hue), var(--primary-saturation), calc(var(--primary-lightness) - 8%));
+  --primary-glow: rgba(37, 99, 235, 0.15);
+
+  --secondary: HSL(262, 80%, 60%);
+  --secondary-hover: HSL(262, 80%, 52%);
+
+  /* Alert States */
+  --success: HSL(142, 70%, 45%);
+  --warning: HSL(38, 92%, 50%);
+  --error: HSL(350, 80%, 55%);
+  --info: HSL(200, 80%, 50%);
+
+  /* Light Theme Variables */
+  --bg-app: HSL(220, 20%, 97%);
+  --bg-surface: HSL(0, 0%, 100%);
+  --bg-surface-hover: HSL(220, 10%, 95%);
+  --border: HSL(220, 12%, 90%);
+  --border-focus: var(--primary);
+  
+  --text-main: HSL(224, 25%, 12%);
+  --text-secondary: HSL(220, 12%, 40%);
+  --text-muted: HSL(220, 8%, 60%);
+  --text-on-primary: HSL(0, 0%, 100%);
+
+  --card-shadow: 0 4px 20px -2px rgba(17, 24, 39, 0.04), 0 2px 6px -1px rgba(17, 24, 39, 0.02);
+  --modal-backdrop: rgba(15, 23, 42, 0.4);
+  
+  /* Glassmorphism settings */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-blur: 12px;
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  /* Spacings */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+
+  /* Layout Constants */
+  --navbar-height: 72px;
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 80px;
+
+  /* Transition timings */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  /* Dark Theme Variables */
+  --bg-app: HSL(224, 25%, 6%);
+  --bg-surface: HSL(224, 20%, 10%);
+  --bg-surface-hover: HSL(224, 15%, 14%);
+  --border: HSL(224, 15%, 15%);
+  --border-focus: var(--primary);
+
+  --text-main: HSL(224, 15%, 92%);
+  --text-secondary: HSL(220, 10%, 75%);
+  --text-muted: HSL(220, 8%, 55%);
+
+  --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.2);
+  --modal-backdrop: rgba(0, 0, 0, 0.6);
+
+  --glass-bg: rgba(30, 41, 59, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.05);
+}

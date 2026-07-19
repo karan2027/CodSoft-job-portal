@@ -1,0 +1,1558 @@
+================================================================================
+                    JOBBOARD PRO - SYSTEM DEVELOPMENT BLUEPRINT
+================================================================================
+Document Version: 1.0.0
+Author: Senior Full Stack Software Architect, UI/UX Designer & Systems Engineer
+Target Architecture: MERN Stack (React 19, Node.js, Express, MongoDB Atlas)
+Scope: Full System Architecture, Database Schemas, API Contracts, Security Framework
+
+This document outlines the complete architectural design and development roadmap 
+for JobBoard Pro. It provides a production-grade blueprint for engineering the 
+entire platform without requiring further design input.
+
+================================================================================
+TABLE OF CONTENTS
+================================================================================
+1.  Complete Folder Structure (Frontend & Backend)
+2.  Database Design & Schema Specifications
+3.  Complete Entity-Relationship (ER) Diagram (Mermaid & ASCII text formats)
+4.  Authentication Flow & Route Protection Mechanics
+5.  Complete User Roles & Access Control Matrix (RBAC)
+6.  Frontend Pages & Route Architecture
+7.  Frontend Component Architecture & Design Tokens
+8.  Backend RESTful API Specification
+9.  MongoDB Collection Details & Validation Rules
+10. Search & Filtering Engine Architecture
+11. Core Features & Business Logic Implementation
+12. Search Filters Specifications
+13. Employer Dashboard Modules
+14. Job Seeker Dashboard Modules
+15. Admin Dashboard Modules
+16. Security Architecture & Threat Mitigation Plan
+17. Responsive Design Strategy & Breakpoint Guidelines
+18. Performance Optimization Strategies
+19. Deployment Architecture & CI/CD Pipeline Design
+20. Environment Variables Configuration
+21. Complete Project File Tree
+22. Development Roadmap (Phases 1-9)
+23. Testing Strategy (Unit, Integration, E2E, UI, Security)
+24. Future Features Expansion Blueprint
+
+================================================================================
+1. COMPLETE FOLDER STRUCTURE
+================================================================================
+
+--------------------------------------------------------------------------------
+FRONTEND FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+JOBBOARD-PRO/frontend/
+├── public/
+│   ├── favicon.ico             # App icon displayed in the browser tab.
+│   ├── index.html              # HTML shell containing the root div mount point and SEO tags.
+│   ├── manifest.json           # Progressive Web App (PWA) configuration file.
+│   └── robots.txt              # Search engine crawler instructions.
+└── src/
+    ├── assets/
+    │   ├── images/             # Static SVGs, WebP illustrations (Hero background, placeholders).
+    │   └── icons/              # Domain-specific SVG icons not provided by react-icons.
+    ├── components/
+    │   ├── common/             # Generic, highly reusable base components.
+    │   │   ├── Button.jsx      # Generic button wrapping click events, variants, and spinner states.
+    │   │   ├── Button.css      # Core styles for colors, sizes, hover, and disabled animations.
+    │   │   ├── Input.jsx       # Custom text inputs handling states, validation messages, and icons.
+    │   │   ├── Input.css       # Layout, focus borders, validation error indicators.
+    │   │   ├── Dropdown.jsx    # Custom styling dropdown options supporting multiselect and search.
+    │   │   ├── Dropdown.css    # Custom select boxes with animation transitions.
+    │   │   ├── Modal.jsx       # Backdrop overlay wrapping modal animations and content children.
+    │   │   ├── Modal.css       # Fixed positioning, transition properties, and backdrop filters.
+    │   │   ├── Toast.jsx       # Alert messages (Success, Warning, Info, Error) with slide-in.
+    │   │   ├── Toast.css       # Notification alert color schemes and progress indicator.
+    │   │   ├── Loader.jsx      # Custom animated page or spinner loading indicator.
+    │   │   ├── Loader.css      # Keyframe animation styles for spinning components.
+    │   │   ├── Skeleton.jsx    # CSS placeholders representing elements during fetch wait times.
+    │   │   ├── Skeleton.css    # Shimmer animation styling using linear-gradients.
+    │   │   ├── Breadcrumb.jsx  # Breadcrumb list component showing path hierarchy.
+    │   │   └── Breadcrumb.css  # Separators, active states, hover style links.
+    │   ├── layout/             # Major layout scaffolding elements.
+    │   │   ├── Navbar.jsx      # Sticky top navigation reflecting roles, guest options, and mobile menu.
+    │   │   ├── Navbar.css      # Responsive styles, grid layouts, glassmorphism design.
+    │   │   ├── Footer.jsx      # Global footer showing categories, policy links, and newsletter signups.
+    │   │   ├── Footer.css      # Layout for multiple columns, copyright details, dynamic grid.
+    │   │   ├── Sidebar.jsx     # Dashboard navigation panels with role-specific items.
+    │   │   └── Sidebar.css     # Sticky navigation column with hover state styling.
+    │   ├── ui/                 # Atomic design structural blocks.
+    │   │   ├── Card.jsx        # Glassmorphic component containing border-radius, shadows, borders.
+    │   │   └── Card.css        # Box-shadow, hover translate-y, padding variables.
+    │   ├── cards/              # Domain-specific components displaying database structures.
+    │   │   ├── JobCard.jsx     # Renders individual job summaries, status tags, and action buttons.
+    │   │   ├── JobCard.css     # CSS grid/flex styling for titles, location tags, and company info.
+    │   │   ├── CompanyCard.jsx # Renders company overview card, open job count, rating, logo.
+    │   │   ├── CompanyCard.css # Alignments, image aspect ratio, border-colors.
+    │   │   ├── ProfileCard.jsx # Displays seeker summary inside dashboards, completion bars.
+    │   │   ├── ProfileCard.css # Avatar positions, layout dividers.
+    │   │   ├── StatsCard.jsx   # Renders metric boxes with counters and visual icons.
+    │   │   ├── StatsCard.css   # Color coding for trends, gradient overlays.
+    │   │   └── NotificationCard.jsx # Formats notifications with read/unread toggle styles.
+    │   │   └── NotificationCard.css # Grid items, hover properties.
+    │   ├── forms/              # UI Form structures with dedicated state machines.
+    │   │   ├── LoginForm.jsx   # Authentication input flow, validation state, error alerts.
+    │   │   ├── SignupForm.jsx  # Multi-step role toggle form (Seeker vs Employer registration).
+    │   │   ├── JobPostForm.jsx # Multi-step form containing field validatations (experience, salary).
+    │   │   ├── ResumeUpload.jsx# Drag-and-drop file upload component displaying progress bar.
+    │   │   └── ProfileEditForm.jsx # Standard fields mapping candidate details or company profiles.
+    │   └── charts/
+    │       ├── DashboardCharts.jsx # Unified charts displaying views, applications, and revenue data.
+    │       └── DashboardCharts.css # Responsive container styling for SVG wrappers.
+    ├── pages/                  # Route level container components.
+    │   ├── Landing/
+    │   │   ├── Landing.jsx     # Public splash interface showing core value propositions.
+    │   │   └── Landing.css     # Gradient headers, custom background SVGs.
+    │   ├── Home/
+    │   │   ├── Home.jsx        # Dashboard-like feed or job landing depending on session context.
+    │   │   └── Home.css        # Responsive layouts, scroll triggers.
+    │   ├── About/
+    │   │   ├── About.jsx       # Static page introducing portal goals, team, and brand values.
+    │   │   └── About.css       # Clean typography grid layouts.
+    │   ├── Contact/
+    │   │   ├── Contact.jsx     # Contact form connected to customer support lines.
+    │   │   └── Contact.css     # Box layout, map container styles.
+    │   ├── FAQ/
+    │   │   ├── FAQ.jsx         # Accordion list with transitions for common user issues.
+    │   │   └── FAQ.css         # Transition and slide height animations.
+    │   ├── Terms/
+    │   │   ├── Terms.jsx       # Legal Terms of Service template.
+    │   │   └── Terms.css       # Multi-column text page.
+    │   ├── Privacy/
+    │   │   ├── Privacy.jsx     # Privacy Policy detailing GDPR and cookie laws.
+    │   │   └── Privacy.css     # Structured styling for legal sections.
+    │   ├── Jobs/
+    │   │   ├── Jobs.jsx        # Standard jobs explorer integrating filters and lists.
+    │   │   └── Jobs.css        # Split panel layout (Filters on left, cards on right).
+    │   ├── JobDetails/
+    │   │   ├── JobDetails.jsx  # Full details of single job, maps, application buttons.
+    │   │   └── JobDetails.css  # Dynamic structure for metadata columns.
+    │   ├── Search/
+    │   │   ├── Search.jsx      # Specialized search page with auto-suggestions.
+    │   │   └── Search.css      # Grid layout displaying suggestions.
+    │   ├── SavedJobs/
+    │   │   ├── SavedJobs.jsx   # List of bookmarked jobs with deletion features.
+    │   │   └── SavedJobs.css   # List alignments and batch removal tools.
+    │   ├── Applications/
+    │   │   ├── Applications.jsx# Candidates tracker detailing progress states.
+    │   │   └── Applications.css# Progress indicator track line and card styles.
+    │   ├── Notifications/
+    │   │   ├── Notifications.jsx # Central notifications console page.
+    │   │   └── Notifications.css # Row lists and dynamic mark-all-as-read buttons.
+    │   ├── Dashboard/
+    │   │   ├── Dashboard.jsx   # Core switchboard layout dividing users to sub-views.
+    │   │   └── Dashboard.css   # Container grids.
+    │   ├── Profile/
+    │   │   ├── Profile.jsx     # User public or private profiles.
+    │   │   └── Profile.css     # Avatar, banner, details layout.
+    │   ├── Settings/
+    │   │   ├── Settings.jsx    # User options (change passwords, close accounts, MFA).
+    │   │   └── Settings.css    # Grid alignments.
+    │   ├── Employer/
+    │   │   ├── EmployerDashboard.jsx # Employer analytics, listings, and hiring controls.
+    │   │   └── EmployerDashboard.css # Custom layout wrappers.
+    │   ├── Candidate/
+    │   │   ├── CandidateDashboard.jsx # Candidate analytics, resume settings, tracking.
+    │   │   └── CandidateDashboard.css # Flex container settings.
+    │   ├── Admin/
+    │   │   ├── AdminDashboard.jsx # System overview, metrics, action lists.
+    │   │   └── AdminDashboard.css # CSS configuration grids.
+    │   └── Error/
+    │       ├── Error404.jsx    # Page not found routing template.
+    │       ├── Error500.jsx    # General API server failure display.
+    │       ├── Maintenance.jsx # Offline screen for schedule window maintenance.
+    │       └── Error.css       # Core typography, shapes, and home redirects.
+    ├── hooks/
+    │   ├── useAuth.js          # Short hand helper accessing token variables.
+    │   ├── useTheme.js         # Short hand handler toggling light/dark contexts.
+    │   ├── useDebounce.js      # Delay wrapper matching rapid user inputs (e.g. search bars).
+    │   └── useFetch.js         # Axios controller hook with clean up and error handling.
+    ├── context/
+    │   ├── AuthContext.jsx     # Handles JWT storage, silent refreshes, roles, status checks.
+    │   ├── ThemeContext.jsx    # Handles CSS variable switches, storage keys in window.
+    │   └── SocketContext.jsx   # Manages WS persistent connections and notification registers.
+    ├── services/
+    │   ├── api.js              # Custom configured Axios client with interceptors.
+    │   ├── authService.js      # Methods mapping Login, Signup, OTP validation, verification.
+    │   ├── jobService.js       # Calls for creating, editing, and listing jobs.
+    │   ├── userService.js      # Calls for profiles, files, and resumes.
+    │   ├── companyService.js   # Interfaces company models, search profiles, and verification.
+    │   └── adminService.js     # Requests fetching analytics tables and user moderation.
+    ├── utils/
+    │   ├── formatDate.js      # Converts timestamps to readable structures.
+    │   ├── formatSalary.js     # Truncates and appends symbols to salary levels.
+    │   └── validators.js       # Standard regex validation formulas.
+    ├── styles/
+    │   ├── variables.css       # Master stylesheet defining color palettes, spacing.
+    │   ├── global.css          # Resets default padding, defines main fonts, global styles.
+    │   └── animations.css      # Keyframes for sliding, fading, and loading.
+    ├── App.jsx                 # Entry component holding Router definitions and guards.
+    └── main.jsx                # DOM injector linking App components to React 19 root.
+
+--------------------------------------------------------------------------------
+BACKEND FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+JOBBOARD-PRO/backend/
+├── config/
+│   ├── db.js                   # Mongoose setup connecting to MongoDB Atlas instances.
+│   ├── cloudinary.js           # Media parser config for avatar and pdf hosting.
+│   ├── nodemailer.js           # Transporter configurations matching mail server settings.
+│   └── socket.js               # Initializer mapping Socket.io events with middleware hooks.
+├── controllers/
+│   ├── authController.js       # Business logic for Signup, Login, Password Reset, OTP.
+│   ├── userController.js       # Details fetch, resume updates, profile modifications.
+│   ├── companyController.js    # CRUD handlers for Employer profiles.
+│   ├── jobController.js        # Postings queries, filters, search engines.
+│   ├── applicationController.js# Submit applications, status tracker routines.
+│   ├── notificationController.js# Fetch alerts, mark single/all as read.
+│   └── adminController.js      # System analytics aggregator, User block/unblock, Reports.
+├── middleware/
+│   ├── authMiddleware.js       # Validates bearer headers, decrypts JWT, appends req.user.
+│   ├── roleMiddleware.js       # Enforces RBAC checks rejecting non-authorized levels.
+│   ├── errorMiddleware.js      # Formats system errors, logs traces, sanitizes database failures.
+│   ├── uploadMiddleware.js     # Multer engine parser with file constraint filters.
+│   ├── rateLimiter.js          # Protects routes against DoS/brute force using express-rate-limit.
+│   └── security.js             # Helmet, custom headers, data-sanitization wrapper.
+├── models/
+│   ├── User.js                 # Unified schema matching Guest, Seeker, Employer, Admin.
+│   ├── Company.js              # Details of corporate entities, locations, jobs.
+│   ├── Job.js                  # Job posting details (description, requirements, views).
+│   ├── Application.js          # Relations between user profiles and job models.
+│   ├── Notification.js         # Realtime and stored message notifications.
+│   ├── Category.js             # Predefined jobs sectors (e.g. IT, Design).
+│   ├── Skill.js                # Core keyword database to parse candidate skill listings.
+│   ├── Report.js               # Job posting and user abuse flagging reports.
+│   ├── Review.js               # Corporate rating metrics submitted by candidates.
+│   ├── Message.js              # Direct chat structure records for users.
+│   ├── OTP.js                  # Code database storing validation keys.
+│   └── Token.js                # Refresh token validation collection (anti-reuse).
+├── routes/
+│   ├── authRoutes.js           # Endpoints for credentials, email, password management.
+│   ├── userRoutes.js           # Endpoints for candidate profiles, applications, and settings.
+│   ├── companyRoutes.js        # Endpoints matching company registry and reviews.
+│   ├── jobRoutes.js            # Endpoints matching CRUD listings, searches, and tags.
+│   ├── applicationRoutes.js    # Routes updating applicants, fetching seeker logs.
+│   ├── notificationRoutes.js   # Client listeners matching system event routes.
+│   └── adminRoutes.js          # Routes managing moderation, analytics, CMS, and configurations.
+├── services/
+│   ├── emailService.js         # Email template compilers and dispatch routines.
+│   ├── cloudinaryService.js    # Upload wrappers handling PDF buffers and image files.
+│   ├── notificationService.js  # Dispatcher pushing WS notifications and syncing DB tables.
+│   └── analyticsService.js     # Mongoose aggregation engines calculating user stats.
+├── utils/
+│   ├── generateToken.js        # Formats and signs payload arrays to JWT strings.
+│   └── sendOtp.js              # Cryptographic generator printing alphanumeric validation tokens.
+├── validators/
+│   ├── authValidator.js        # Validation schema checking payload inputs during signup.
+│   ├── jobValidator.js         # Validation checking jobs constraints.
+│   └── applicationValidator.js # Validation checking application variables.
+├── uploads/                    # Temporary storage directory used during file parse stages.
+├── server.js                   # Entry file initialization executing HTTP/WS services.
+├── package.json                # Project dependencies, script configurations.
+├── README.md                   # Setup manual, operational guide.
+└── .env.example                # Blank template configurations.
+
+
+================================================================================
+2. DATABASE DESIGN & SCHEMA SPECIFICATIONS
+================================================================================
+
+All database structures are defined as Mongoose schemas inside MongoDB Atlas. 
+Strict validations, references, and indexes are implemented for efficiency and integrity.
+
+--------------------------------------------------------------------------------
+COLLECTION: Users
+--------------------------------------------------------------------------------
+* Description: Contains profile info for Job Seekers, Employers, and Admins.
+* Schema Structure:
+  - _id: ObjectId (Primary Key)
+  - email: String (Unique, Lowercase, Trimmed, Indexed, Required)
+  - password: String (Required, Minimum 8 chars, Hashed using bcrypt)
+  - role: String (Required, Enum: ['seeker', 'employer', 'admin'], Default: 'seeker')
+  - isVerified: Boolean (Required, Default: false)
+  - status: String (Required, Enum: ['active', 'suspended', 'pending'], Default: 'active')
+  - firstName: String (Required for Seeker/Admin, Trimmed)
+  - lastName: String (Required for Seeker/Admin, Trimmed)
+  - avatarUrl: String (Default URL provided if empty)
+  - seekerProfile: Object (Null if role is not 'seeker')
+    - title: String (e.g. "Senior React Developer")
+    - resumeUrl: String (Cloudinary hosted PDF URL)
+    - resumePublicId: String (Cloudinary public ID for deletions)
+    - portfolioUrl: String (Optional, validated URL structure)
+    - githubUrl: String (Optional, validated URL structure)
+    - linkedinUrl: String (Optional, validated URL structure)
+    - skills: [{ type: ObjectId, ref: 'Skill' }]
+    - experience: [Object]
+      - jobTitle: String (Required)
+      - companyName: String (Required)
+      - startDate: Date (Required)
+      - endDate: Date (Optional)
+      - isCurrent: Boolean (Default: false)
+      - description: String
+    - education: [Object]
+      - degree: String (Required)
+      - institution: String (Required)
+      - fieldOfStudy: String
+      - startYear: Number (Required)
+      - endYear: Number (Optional)
+    - bio: String (Max 500 chars)
+  - employerProfile: Object (Null if role is not 'employer')
+    - company: { type: ObjectId, ref: 'Company' }
+    - designation: String (e.g. "HR Director", "Engineering Lead")
+    - contactNumber: String (Phone number format validation)
+  - createdAt: Date (Default: Date.now)
+  - updatedAt: Date (Default: Date.now)
+* Indexes:
+  - { email: 1 } (Unique Index)
+  - { role: 1 } (Single-field index)
+  - { "seekerProfile.skills": 1 } (Multikey index for query speed)
+* Validations:
+  - Email format validation regular expression: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/
+  - Password must contain at least one digit, one lowercase, one uppercase letter.
+
+--------------------------------------------------------------------------------
+COLLECTION: Companies
+--------------------------------------------------------------------------------
+* Description: Corporate details owned by registered employers.
+* Schema Structure:
+  - _id: ObjectId (Primary Key)
+  - name: String (Required, Unique, Trimmed, Indexed)
+  - logoUrl: String (Required, Cloudinary hosted URL)
+  - logoPublicId: String (Required)
+  - websiteUrl: String (Required, URL validation)
+  - industry: String (Required, Trimmed)
+  - size: String (Required, Enum: ['1-10', '11-50', '51-200', '201-500', '500+'])
+  - foundedYear: Number (Integer, range: 1800 - current year)
+  - headquarters: String (Required, city and country format)
+  - description: String (Required, min 100 characters)
+  - isVerified: Boolean (Required, Default: false)
+  - owner: { type: ObjectId, ref: 'User', Required: true }
+  - createdAt: Date (Default: Date.now)
+  - updatedAt: Date (Default: Date.now)
+* Indexes:
+  - { name: 1 } (Unique index)
+  - { owner: 1 } (Single-field lookup index)
+  - { isVerified: 1 } (Index for filtration)
+
+--------------------------------------------------------------------------------
+COLLECTION: Jobs
+--------------------------------------------------------------------------------
+* Description: Contains individual job postings.
+* Schema Structure:
+  - _id: ObjectId (Primary Key)
+  - title: String (Required, Trimmed, Indexed)
+  - description: String (Required, min 100 characters)
+  - company: { type: ObjectId, ref: 'Company', Required: true, Indexed }
+  - creator: { type: ObjectId, ref: 'User', Required: true, Indexed }
+  - category: { type: ObjectId, ref: 'Category', Required: true, Indexed }
+  - skillsRequired: [{ type: ObjectId, ref: 'Skill', Required: true }]
+  - location: String (Required, Trimmed, Indexed)
+  - jobType: String (Required, Enum: ['full-time', 'part-time', 'contract', 'internship'])
+  - workMode: String (Required, Enum: ['onsite', 'remote', 'hybrid'])
+  - salaryRange: Object (Required)
+    - minSalary: Number (Required, Min: 0)
+    - maxSalary: Number (Required, Min: 0)
+    - currency: String (Default: 'USD')
+  - experienceLevel: String (Required, Enum: ['entry', 'mid', 'senior', 'lead'])
+  - educationRequirement: String (Optional)
+  - status: String (Required, Enum: ['active', 'paused', 'closed'], Default: 'active')
+  - viewsCount: Number (Default: 0)
+  - applicantsCount: Number (Default: 0)
+  - expiryDate: Date (Required)
+  - createdAt: Date (Default: Date.now)
+  - updatedAt: Date (Default: Date.now)
+* Indexes:
+  - Compound Text Index: { title: 'text', description: 'text' } for full-text search.
+  - { location: 1, jobType: 1, workMode: 1 } (Compound filtering index)
+  - { "salaryRange.minSalary": 1, "salaryRange.maxSalary": 1 } (Salary filtering index)
+  - { createdAt: -1 } (Sorting index)
+
+--------------------------------------------------------------------------------
+COLLECTION: Applications
+--------------------------------------------------------------------------------
+* Description: Represents connection records between Candidates and Jobs.
+* Schema Structure:
+  - _id: ObjectId (Primary Key)
+  - job: { type: ObjectId, ref: 'Job', Required: true, Indexed }
+  - candidate: { type: ObjectId, ref: 'User', Required: true, Indexed }
+  - coverLetter: String (Optional, maximum 1000 characters)
+  - resumeUrl: String (Required at time of submission)
+  - status: String (Required, Enum: ['applied', 'reviewing', 'shortlisted', 'rejected', 'hired'], Default: 'applied')
+  - interviewDate: Date (Optional)
+  - feedback: String (Optional, provided by Employer)
+  - history: [Object] (Tracks timeline of changes)
+    - status: String
+    - updatedAt: Date (Default: Date.now)
+    - updatedBy: { type: ObjectId, ref: 'User' }
+  - createdAt: Date (Default: Date.now)
+  - updatedAt: Date (Default: Date.now)
+* Indexes:
+  - Compound Index: { job: 1, candidate: 1 } (Unique index to prevent duplicate applications per job)
+  - { status: 1 } (Indexing dashboard analytics lookup)
+
+--------------------------------------------------------------------------------
+COLLECTION: SavedJobs
+--------------------------------------------------------------------------------
+* Description: Tracks jobs saved/bookmarked by candidates.
+* Schema Structure:
+  - _id: ObjectId (Primary Key)
+  - candidate: { type: ObjectId, ref: 'User', Required: true, Indexed }
+  - job: { type: ObjectId, ref: 'Job', Required: true, Indexed }
+  - createdAt: Date (Default: Date.now)
+* Indexes:
+  - Compound Index: { candidate: 1, job: 1 } (Unique index)
+
+--------------------------------------------------------------------------------
+COLLECTION: Notifications
+--------------------------------------------------------------------------------
+* Description: Stores application status changes, jobs matches, and chat notifications.
+* Schema Structure:
+  - _id: ObjectId (Primary Key)
+  - recipient: { type: ObjectId, ref: 'User', Required: true, Indexed }
+  - sender: { type: ObjectId, ref: 'User', Required: false }
+  - title: String (Required)
+  - message: String (Required)
+  - type: String (Required, Enum: ['application_status', 'job_alert', 'system', 'message'])
+  - relativeUrl: String (Optional path to route user in frontend)
+  - isRead: Boolean (Required, Default: false)
+  - createdAt: Date (Default: Date.now)
+* Indexes:
+  - Compound Index: { recipient: 1, isRead: 1 } (Speeds up unread indicators)
+  - { createdAt: -1 } (Sort by recency)
+  - TTL Index: { createdAt: 1 } (Expire documents after 30 days - 2592000 seconds)
+
+--------------------------------------------------------------------------------
+COLLECTION: Skills
+--------------------------------------------------------------------------------
+* Description: Canonical database list of candidate skills.
+* Schema Structure:
+  - _id: ObjectId
+  - name: String (Required, Unique, Trimmed, Lowercase, Indexed)
+* Indexes:
+  - { name: 1 } (Unique index)
+
+--------------------------------------------------------------------------------
+COLLECTION: Categories
+--------------------------------------------------------------------------------
+* Description: Predefined jobs fields.
+* Schema Structure:
+  - _id: ObjectId
+  - name: String (Required, Unique, Trimmed, Indexed)
+  - iconName: String (Required, matching react-icon package maps)
+* Indexes:
+  - { name: 1 } (Unique index)
+
+--------------------------------------------------------------------------------
+COLLECTION: Reports
+--------------------------------------------------------------------------------
+* Description: Abuse flags posted by users against job listings or companies.
+* Schema Structure:
+  - _id: ObjectId
+  - reporter: { type: ObjectId, ref: 'User', Required: true }
+  - targetJob: { type: ObjectId, ref: 'Job', Required: false }
+  - targetCompany: { type: ObjectId, ref: 'Company', Required: false }
+  - reason: String (Required, Enum: ['spam', 'scam', 'offensive', 'fake', 'other'])
+  - details: String (Required)
+  - status: String (Required, Enum: ['pending', 'resolved', 'ignored'], Default: 'pending')
+  - resolutionDetails: String (Optional, documented by admin)
+  - createdAt: Date (Default: Date.now)
+* Indexes:
+  - { status: 1 } (Index for admin panels)
+
+--------------------------------------------------------------------------------
+COLLECTION: Reviews
+--------------------------------------------------------------------------------
+* Description: Candidates rating verified companies.
+* Schema Structure:
+  - _id: ObjectId
+  - author: { type: ObjectId, ref: 'User', Required: true }
+  - company: { type: ObjectId, ref: 'Company', Required: true, Indexed }
+  - rating: Number (Required, Min: 1, Max: 5)
+  - title: String (Required)
+  - reviewText: String (Required, minimum 50 characters)
+  - isAnonymous: Boolean (Default: false)
+  - createdAt: Date (Default: Date.now)
+* Indexes:
+  - Compound Index: { author: 1, company: 1 } (Prevents multiple reviews per user)
+
+--------------------------------------------------------------------------------
+COLLECTION: Messages
+--------------------------------------------------------------------------------
+* Description: Direct chat record database matching Seeker-Employer threads.
+* Schema Structure:
+  - _id: ObjectId
+  - conversationId: String (Required, compound composite string: user1Id_user2Id)
+  - sender: { type: ObjectId, ref: 'User', Required: true }
+  - recipient: { type: ObjectId, ref: 'User', Required: true }
+  - messageText: String (Required)
+  - isRead: Boolean (Required, Default: false)
+  - createdAt: Date (Default: Date.now)
+* Indexes:
+  - { conversationId: 1, createdAt: -1 } (Quick conversation history fetching)
+
+--------------------------------------------------------------------------------
+COLLECTION: OTP (One-Time Passwords)
+--------------------------------------------------------------------------------
+* Description: Stores temporal codes verifying user registrations and password resets.
+* Schema Structure:
+  - _id: ObjectId
+  - email: String (Required, Indexed)
+  - code: String (Required)
+  - purpose: String (Required, Enum: ['email_verification', 'password_reset'])
+  - expiresAt: Date (Required)
+* Indexes:
+  - TTL Index: { expiresAt: 1 } (Expires automatically after 10 minutes - 600 seconds)
+
+--------------------------------------------------------------------------------
+COLLECTION: Tokens (Refresh Token Store)
+--------------------------------------------------------------------------------
+* Description: Tracks active refresh tokens to enforce rotation strategies.
+* Schema Structure:
+  - _id: ObjectId
+  - user: { type: ObjectId, ref: 'User', Required: true, Indexed }
+  - token: String (Required, Unique, Indexed)
+  - expiresAt: Date (Required)
+* Indexes:
+  - TTL Index: { expiresAt: 1 } (Automatically deletes token on system expiry)
+
+
+================================================================================
+3. COMPLETE ENTITY-RELATIONSHIP DIAGRAM
+================================================================================
+
+Below is the conceptual Entity-Relationship Diagram represented in text layout 
+mapping structural models and cardinalities.
+
+--------------------------------------------------------------------------------
+TEXT ARCHITECTURE DIAGRAM
+--------------------------------------------------------------------------------
+
+  +-----------------------+              +------------------------+
+  |        USERS          |              |       COMPANIES        |
+  +-----------------------+              +------------------------+
+  | _id (PK)              |1            1| _id (PK)               |
+  | email (Unique)        |<------------>| owner (FK -> Users)    |
+  | password              |              | name (Unique)          |
+  | role                  |              | logoUrl                |
+  | seekerProfile         |              | websiteUrl             |
+  | employerProfile       |              | foundedYear            |
+  | isVerified            |              | isVerified             |
+  +-----------+-----------+              +-----------+------------|
+              | 1                                    | 1
+              |                                      |
+              | 0..*                                 | 0..*
+  +-----------v-----------+                          |
+  |     APPLICATIONS      |                          |
+  +-----------------------+                          |
+  | _id (PK)              |                          |
+  | candidate (FK->Users) |                          |
+  | job (FK -> Jobs)      |<-----------+             |
+  | coverLetter           |            |             |
+  | resumeUrl             |            |             |
+  | status                |            |             |
+  +-----------------------+            |             |
+                                       |             |
+                                       | 0..*        | 0..*
+                                 +-----+-------------v----+
+                                 |         JOBS           |
+                                 +------------------------+
+                                 | _id (PK)               |
+                                 | creator (FK -> Users)  |
+                                 | company (FK -> Company)|
+                                 | title                  |
+                                 | skillsRequired (M2M)   |
+                                 | category (FK -> Cat)   |
+                                 | status                 |
+                                 +-----------+------------+
+                                             | 1
+                                             |
+                                             | 0..*
+                                 +-----------v------------+
+                                 |        REPORTS         |
+                                 +------------------------+
+                                 | _id (PK)               |
+                                 | reporter (FK -> Users) |
+                                 | targetJob (FK -> Jobs) |
+                                 | reason                 |
+                                 +------------------------+
+
+--------------------------------------------------------------------------------
+MERMAID GRAPH SPECIFICATION
+--------------------------------------------------------------------------------
+```mermaid
+erDiagram
+    USERS ||--o| COMPANIES : "owns (1-to-1)"
+    USERS ||--o{ APPLICATIONS : "submits"
+    USERS ||--o{ SAVED_JOBS : "bookmarks"
+    USERS ||--o{ REVIEWS : "writes"
+    USERS ||--o{ NOTIFICATIONS : "receives"
+    USERS ||--o{ REPORTS : "flags"
+    COMPANIES ||--o{ JOBS : "posts"
+    COMPANIES ||--o{ REVIEWS : "rated_by"
+    CATEGORIES ||--o{ JOBS : "classifies"
+    SKILLS }|..|{ USERS : "possessed_by"
+    SKILLS }|..|{ JOBS : "required_by"
+    JOBS ||--o{ APPLICATIONS : "receives"
+    JOBS ||--o{ SAVED_JOBS : "saved_by"
+    JOBS ||--o{ REPORTS : "reported_as"
+```
+
+
+================================================================================
+4. AUTHENTICATION FLOW & PROTECTED ROUTES
+================================================================================
+
+A state-of-the-art secure JWT verification setup runs on sliding-sessions 
+incorporating Refresh Token Rotation (RTR).
+
+--------------------------------------------------------------------------------
+DETAILED FLOWS
+--------------------------------------------------------------------------------
+
+1. SIGNUP & EMAIL VERIFICATION
+   - Seeker/Employer fills signup details.
+   - Server creates user record with `status: "pending"` and `isVerified: false`.
+   - Generates 6-digit verification code stored in `OTP` collection (TTL: 10m).
+   - Sends email via Nodemailer containing OTP.
+   - User inputs OTP. Server verifies validity, updates `isVerified: true`, 
+     `status: "active"`, and returns JWT Access Token (15m expiry) and HTTP-Only 
+     Refresh Cookie (7d expiry).
+
+2. LOGIN & DOUBLE TOKEN ISSUANCE
+   - User provides email and password.
+   - Express server checks database, validates hash via `bcrypt.compare()`.
+   - If user is verified and status is active, two tokens are signed:
+     - Access Token (Payload: `{ id, role, isVerified }`, signed with 
+       `JWT_ACCESS_SECRET`, expiry: 15 minutes).
+     - Refresh Token (Payload: `{ id }`, signed with `JWT_REFRESH_SECRET`, 
+       expiry: 7 days).
+   - Refresh token is stored in the MongoDB `Tokens` database collection 
+     (active check tracking) and sent as an HTTP-only, secure, SameSite=Strict cookie.
+   - Access token is returned in JSON body for frontend Memory storage.
+
+3. REFRESH TOKEN ROTATION (RTR)
+   - When Access Token expires, frontend interceptor sends GET request to `/api/auth/refresh`.
+   - Express extracts Refresh cookie. It verifies cookie validity.
+   - It matches token value in the `Tokens` collection.
+     - IF FOUND: Generates a NEW Access Token, generates a NEW Refresh Token. 
+       Replaces the database entry (deleting the old token) and sends new values.
+     - IF NOT FOUND (Stolen Token): Deletes all tokens associated with the user 
+       id immediately, forcing re-authentication (mitigates replay attacks).
+
+4. PASSWORD RESET
+   - User requests forgot password endpoint.
+   - Email is dispatched with code linked to custom password reset OTP record.
+   - User enters OTP and new password. Server verifies, updates credentials, 
+     and invalidates all current user refresh records.
+
+--------------------------------------------------------------------------------
+PROTECTED ROUTE ARCHITECTURE (FRONTEND)
+--------------------------------------------------------------------------------
+
+1. Route Guard Component: `<ProtectedRoute>`
+   - Validates existence of token state inside `AuthContext`.
+   - If not authenticated, redirects user to `/login` preserving target URL.
+   - If `allowedRoles` array is passed as prop, checks if user role matches. 
+     If mismatch occurs, redirects user to `/unauthorized`.
+
+2. Loading Transition:
+   - When application boots up, `AuthContext` makes a silent refresh call. 
+     Displays global `<SkeletonLoader>` during check to prevent visual flicker.
+
+
+================================================================================
+5. COMPLETE USER ROLES & ACCESS CONTROL MATRIX
+================================================================================
+
+| feature                         | Guest | Job Seeker | Employer | Admin |
+|---------------------------------|-------|------------|----------|-------|
+| Read public pages / Blog / FAQ  | YES   | YES        | YES      | YES   |
+| Search & Filter Jobs            | YES   | YES        | YES      | YES   |
+| View Job Details                | YES   | YES        | YES      | YES   |
+| User Registration (Signup)      | YES   | NO         | NO       | NO    |
+| Apply to Job / Upload Resume    | NO    | YES        | NO       | NO    |
+| Bookmark / Save Jobs            | NO    | YES        | NO       | NO    |
+| Edit Personal Profile           | NO    | YES        | NO       | YES   |
+| Track Application Status        | NO    | YES        | NO       | NO    |
+| Register / Edit Company Profile | NO    | NO         | YES      | YES   |
+| Post / Edit / Close Jobs        | NO    | NO         | YES      | YES   |
+| Manage Applicants (Status Chg)  | NO    | NO         | YES      | YES   |
+| Realtime Chat                   | NO    | YES        | YES      | YES   |
+| Write Company Reviews           | NO    | YES        | NO       | YES   |
+| Flag/Report Listings            | NO    | YES        | YES      | YES   |
+| Manage Platform Users           | NO    | NO         | NO       | YES   |
+| Delete / Moderate Jobs          | NO    | NO         | NO       | YES   |
+| Manage Categories / Skills database| NO | NO         | NO       | YES   |
+| Access Admin Analytics Panels   | NO    | NO         | NO       | YES   |
+
+
+================================================================================
+6. FRONTEND PAGES & ROUTE ARCHITECTURE
+================================================================================
+
+* `/` (Landing Page): Value propositions, statistics counters, slider with 
+  partner logos, and CTAs.
+* `/home` (Home Page): Dashboard aggregate feed displaying trending jobs 
+  personalized to user profile skills.
+* `/about` (About Us): Story of JobBoard Pro, team descriptions, target goals.
+* `/contact` (Contact Page): Contact form with email pipelines, FAQs routing.
+* `/faq` (FAQ Page): Interactive Accordion panels resolving typical portal questions.
+* `/terms` & `/privacy`: Standard legal disclaimers, text templates.
+* `/jobs` (Jobs Grid Page): Full searchable page linking advanced filter panel 
+  and paginated results.
+* `/jobs/:id` (Job Details Page): Deep dive specifications, company ratings, 
+  share integrations, map links, and the application form overlay.
+* `/companies` (Companies List): Directories list of verified partner corporate cards.
+* `/saved-jobs` (Protected Seeker page): Custom grid listing bookmarked jobs.
+* `/applications` (Protected Seeker page): Tracks progress status tags for 
+  submitted application models.
+* `/notifications` (Protected Seeker/Employer/Admin page): Console displaying 
+  unread logs.
+* `/profile` (Protected Page): Configures resume uploads, profile grids.
+* `/settings` (Protected Page): Change password, update two-factor logs, close accounts.
+* `/dashboard/seeker` (Seeker Portal): Applications count, graph tracker, 
+  recommended matches.
+* `/dashboard/employer` (Employer Portal): Open listings grid, applicant pools, 
+  scheduler.
+* `/dashboard/admin` (Admin Center): Moderation lists, analytics graphs, CMS settings.
+* Error Routes:
+  - `*` (404 Page): Creative Page Not Found.
+  - `/500`: General Server Fault UI.
+  - `/maintenance`: Portal status updates under upgrades.
+
+
+================================================================================
+7. FRONTEND COMPONENT ARCHITECTURE
+================================================================================
+
+Components are built as pure functional components utilizing Context API for 
+state propagation and Framer Motion for premium micro-animations.
+
+--------------------------------------------------------------------------------
+1. GLOBAL LAYOUT COMPONENTS
+--------------------------------------------------------------------------------
+* `<Navbar />`: Handles scrolling transitions (transparent landing to background).
+* `<Footer />`: Responsive link groups with integrated dynamic dark mode toggles.
+* `<Sidebar />`: Side navigation bar with collapsible icons for panels.
+
+--------------------------------------------------------------------------------
+2. UI & CARD COMPONENTS
+--------------------------------------------------------------------------------
+* `<JobCard />`: Features company logo, job title, tags (salary, location, type), 
+  quick bookmark icon, and dynamic hover elevation animations.
+* `<CompanyCard />`: Highlights reviews stars, verified badge, description.
+* `<StatsCard />`: Metric counters that count up on screen viewport triggers.
+* `<NotificationCard />`: Dynamic color markers showing status types.
+
+--------------------------------------------------------------------------------
+3. DATA & CHARTS
+--------------------------------------------------------------------------------
+* `<DashboardCharts />`: Renders custom SVG chart canvases depicting monthly 
+  view histories and application acceptance metrics.
+
+--------------------------------------------------------------------------------
+4. INTERACTIVE & MODALS
+--------------------------------------------------------------------------------
+* `<Modal />`: Floating cards using portals, fading backdrop overlay.
+* `<Toast />`: Auto-retracting side popup alert notifications.
+* `<Skeleton />`: Gray layout shapes simulating image and text cards.
+* `<ResumeUpload />`: Custom drop-zone displaying interactive uploading status bar.
+
+
+================================================================================
+8. BACKEND RESTFUL API SPECIFICATION
+================================================================================
+
+All requests and responses use the standard JSON format. Endpoint parameters 
+are validated prior to execution.
+
+--------------------------------------------------------------------------------
+AUTHENTICATION APIs (`/api/auth`)
+--------------------------------------------------------------------------------
+
+* POST `/register`
+  - Desc: Creates new user profile. Sets verification to pending. Dispatches OTP.
+  - Auth required: NO
+  - Request: `{ "email": "user@mail.com", "password": "Pass123!", "role": "seeker", "firstName": "John", "lastName": "Doe" }`
+  - Response: `201 Created`
+    - Body: `{ "success": true, "message": "Verification code dispatched to email." }`
+
+* POST `/verify-email`
+  - Desc: Verifies signup OTP, updates account status.
+  - Auth required: NO
+  - Request: `{ "email": "user@mail.com", "otp": "123456" }`
+  - Response: `200 OK`
+    - Cookie: `refreshToken=[TokenString]; HttpOnly; Secure; SameSite=Strict; Path=/api/auth/refresh`
+    - Body: `{ "success": true, "accessToken": "access_token_string", "user": { "id": "uuid", "email": "user@mail.com", "role": "seeker" } }`
+
+* POST `/login`
+  - Desc: Authenticates user credentials. Issues tokens.
+  - Auth required: NO
+  - Request: `{ "email": "user@mail.com", "password": "Pass123!" }`
+  - Response: `200 OK`
+    - Cookie: `refreshToken=[TokenString]; HttpOnly; Secure; SameSite=Strict;`
+    - Body: `{ "success": true, "accessToken": "access_token_string", "user": { "id": "uuid", "role": "seeker" } }`
+
+* GET `/refresh`
+  - Desc: Rotates cookies and issues new token models.
+  - Auth required: NO
+  - Request: Accesses HTTP cookies automatically.
+  - Response: `200 OK`
+    - Cookie: `refreshToken=[NewTokenString]; HttpOnly; Secure; SameSite=Strict;`
+    - Body: `{ "success": true, "accessToken": "new_access_token_string" }`
+
+* POST `/logout`
+  - Desc: Clears Refresh cookie, purges DB token table.
+  - Auth required: YES
+  - Request: Empty
+  - Response: `200 OK` - Body: `{ "success": true, "message": "Tokens cleared." }`
+
+* POST `/forgot-password`
+  - Desc: Issues reset code link via OTP.
+  - Auth required: NO
+  - Request: `{ "email": "user@mail.com" }`
+  - Response: `200 OK` - Body: `{ "success": true, "message": "Reset OTP code sent." }`
+
+* POST `/reset-password`
+  - Desc: Consumes OTP verification code, updates credentials.
+  - Auth required: NO
+  - Request: `{ "email": "user@mail.com", "otp": "654321", "newPassword": "NewSecurePassword1!" }`
+  - Response: `200 OK` - Body: `{ "success": true, "message": "Password updated successfully." }`
+
+--------------------------------------------------------------------------------
+USER & SEEKER APIs (`/api/users`)
+--------------------------------------------------------------------------------
+
+* GET `/profile`
+  - Desc: Returns full details of current user role models.
+  - Auth required: YES
+  - Response: `200 OK`
+    - Body: `{ "success": true, "profile": { "id": "uuid", "firstName": "John", "seekerProfile": { ... } } }`
+
+* PUT `/profile`
+  - Desc: Updates profile details, experiences, and educational schemas.
+  - Auth required: YES
+  - Request: `{ "firstName": "John", "seekerProfile": { "bio": "Bio content...", "skills": ["skill_id_1"] } }`
+  - Response: `200 OK` - Body: `{ "success": true, "profile": { ... } }`
+
+* POST `/resume`
+  - Desc: Parses Multi-part file stream, uploads PDF to Cloudinary, sets user record references.
+  - Auth required: YES
+  - Request: Multipart Form containing `file` key (PDF files only, max 5MB).
+  - Response: `200 OK`
+    - Body: `{ "success": true, "resumeUrl": "cloudinary_pdf_link" }`
+
+--------------------------------------------------------------------------------
+EMPLOYER & COMPANY APIs (`/api/companies`)
+--------------------------------------------------------------------------------
+
+* POST `/`
+  - Desc: Creates Company profile for verified postings.
+  - Auth required: YES (Role: 'employer')
+  - Request: Multipart Form (Metadata + `logo` file)
+  - Response: `201 Created` - Body: `{ "success": true, "company": { ... } }`
+
+* PUT `/:id`
+  - Desc: Updates company profile properties.
+  - Auth required: YES (Role: 'employer', validation ownership)
+  - Request: `{ "description": "New updated description...", "websiteUrl": "https://new.com" }`
+  - Response: `200 OK` - Body: `{ "success": true, "company": { ... } }`
+
+--------------------------------------------------------------------------------
+JOB APIs (`/api/jobs`)
+--------------------------------------------------------------------------------
+
+* GET `/`
+  - Desc: Public endpoint query listing active jobs. Integrates query search arguments.
+  - Auth required: NO
+  - Request Parameters: `?page=1&limit=10&search=react&location=remote&jobType=full-time&salaryMin=50000`
+  - Response: `200 OK`
+    - Body: `{ "success": true, "total": 120, "page": 1, "totalPages": 12, "jobs": [ { ... } ] }`
+
+* GET `/:id`
+  - Desc: Details specifications of single posting, increments view tracker.
+  - Auth required: NO
+  - Response: `200 OK` - Body: `{ "success": true, "job": { ... } }`
+
+* POST `/`
+  - Desc: Posts new job.
+  - Auth required: YES (Role: 'employer')
+  - Request: `{ "title": "Developer", "description": "...", "skillsRequired": [...], "location": "Remote", "jobType": "full-time", "workMode": "remote", "salaryRange": { "minSalary": 80000, "maxSalary": 100000 }, "category": "category_id", "expiryDate": "2026-12-31" }`
+  - Response: `201 Created` - Body: `{ "success": true, "job": { ... } }`
+
+* PUT `/:id`
+  - Desc: Edits specific job variables.
+  - Auth required: YES (Role: 'employer', ownership validation)
+  - Response: `200 OK` - Body: `{ "success": true, "job": { ... } }`
+
+* DELETE `/:id`
+  - Desc: Deletes a job listing.
+  - Auth required: YES (Role: 'employer' or 'admin')
+  - Response: `200 OK` - Body: `{ "success": true, "message": "Listing deleted." }`
+
+--------------------------------------------------------------------------------
+APPLICATION APIs (`/api/applications`)
+--------------------------------------------------------------------------------
+
+* POST `/`
+  - Desc: Submits candidate resume profile mapping link to specific job.
+  - Auth required: YES (Role: 'seeker')
+  - Request: `{ "jobId": "job_id_string", "coverLetter": "Hello, I am interested..." }`
+  - Response: `201 Created` - Body: `{ "success": true, "application": { ... } }`
+
+* PUT `/:id/status`
+  - Desc: Modifies progress tags, schedules interview arrays, triggers system notifications.
+  - Auth required: YES (Role: 'employer')
+  - Request: `{ "status": "shortlisted", "interviewDate": "2026-08-01T10:00:00Z", "feedback": "Impressive portfolio" }`
+  - Response: `200 OK` - Body: `{ "success": true, "application": { ... } }`
+
+
+================================================================================
+9. MONGODB COLLECTION DETAILS & VALIDATION RULES
+================================================================================
+
+MongoDB collections are validated using Schema Validation (`$jsonSchema`) rules 
+in MongoDB to enforce type safety and constraints at the database level.
+
+* Users Schema Validator:
+  - `email` must match regex pattern: `^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$`
+  - `password` must be string of minimum length 60 (bcrypt outputs).
+  - `seekerProfile` object requires nested sub-arrays `experience` and `education` 
+    to match object key maps.
+* Jobs Schema Validator:
+  - `expiryDate` must be a valid date type set in the future relative to posting creation.
+  - `salaryRange.minSalary` must be less than or equal to `salaryRange.maxSalary`.
+* Applications Schema Validator:
+  - Prevents submissions if the candidate hasn't uploaded a resume file in the system.
+
+
+================================================================================
+10. SEARCH & FILTERING ENGINE ARCHITECTURE
+================================================================================
+
+A high-performance pipeline architecture manages job discovery:
+
+```
+                      +-----------------------------+
+                      |   Client Search Request     |
+                      +--------------+--------------+
+                                     |
+                                     v
+                      +-----------------------------+
+                      |   Debounce Hook (500ms)     |
+                      +--------------+--------------+
+                                     |
+                                     v
+                      +-----------------------------+
+                      | Express API Input Validator |
+                      +--------------+--------------+
+                                     |
+                                     v
+                      +-----------------------------+
+                      |  Sanitize Inputs ($regex)   |
+                      +--------------+--------------+
+                                     |
+                                     v
+                      +-----------------------------+
+                      | MongoDB Text Index Search   |
+                      |   (Title, Description, Co.) |
+                      +--------------+--------------+
+                                     |
+                                     v
+                      +-----------------------------+
+                      | Compound Aggregation Stages |
+                      |  (Filter, Sort, Paginate)   |
+                      +--------------+--------------+
+                                     |
+                                     v
+                      +-----------------------------+
+                      |        JSON Response        |
+                      +-----------------------------+
+```
+
+* Query Pipeline Design:
+  - Step 1: Input text parsing checks keywords. Creates a MongoDB `$search` 
+    aggregation stage or uses `$text` query stages.
+  - Step 2: Applies exact match checks for `jobType`, `workMode`, `experienceLevel`.
+  - Step 3: Applies range filters for `salaryRange.minSalary` and `salaryRange.maxSalary`.
+  - Step 4: Lookup joins with the `Companies` collection to query matches on company name.
+  - Step 5: Matches required skills arrays using `$in` lookups.
+  - Step 6: Generates total records count stage, projects fields, offsets limits, 
+    and returns paginated payloads.
+
+
+================================================================================
+11. CORE FEATURES & BUSINESS LOGIC IMPLEMENTATION
+================================================================================
+
+--------------------------------------------------------------------------------
+1. RESUME MANAGEMENT
+--------------------------------------------------------------------------------
+* Multer is configured to parse user uploads in memory (`multer.memoryStorage()`).
+* Extends file verification checking buffers against magic bytes (only PDF/Docx extensions).
+* Pipes stream data to Cloudinary via `cloudinary.uploader.upload_stream()`.
+* Automatically deletes previous PDF profiles on new uploads to maintain storage cleanliness.
+
+--------------------------------------------------------------------------------
+2. APPLICATION TRACKING & REALTIME UPDATE EVENTS
+--------------------------------------------------------------------------------
+* When candidates click Apply:
+  - Database writes an `Application` record.
+  - A real-time socket event is pushed to the Employer's active namespace.
+  - Trigger email alert updates via SMTP transporter.
+* When employers update progress status (e.g. Applied -> Shortlisted):
+  - Appends update track logs in application history arrays.
+  - Triggers WS broadcast event `notification_receive` to target Candidate.
+  - Creates persistent collection item in `Notifications` collection.
+
+--------------------------------------------------------------------------------
+3. ADMIN CMS & SYSTEM ANALYTICS AGGREGATION
+--------------------------------------------------------------------------------
+* Aggregate pipelines execute hourly to build platform dashboards:
+  - Total users registered, daily active sessions count, application conversion rates.
+  - Generates top categories lists, trends maps.
+* System moderation checks flag entries dynamically inside database tables.
+
+
+================================================================================
+12. SEARCH FILTERS SPECIFICATIONS
+================================================================================
+
+The job search interface features a multi-faceted search design:
+
+1. Location Filter:
+   - Text inputs autocomplete matching regions, cities, countries.
+   - Remote-only toggle.
+2. Salary Range:
+   - Double-handled slider (Min and Max salary limits, with currencies selection).
+3. Experience Level:
+   - Checkbox options: Entry Level, Mid Level, Senior, Lead/Executive.
+4. Work Mode:
+   - Checkbox options: Onsite, Remote, Hybrid.
+5. Job Type:
+   - Checkbox options: Full-Time, Part-Time, Contract, Internship.
+6. Industry Categories:
+   - Dropdown selection matching active DB category listings.
+7. Skills Filter:
+   - Autocomplete tagging list enabling multi-keyword entries.
+8. Posted Date Range:
+   - Radio buttons: Past 24 hours, Past 3 days, Past week, Past month, Anytime.
+
+
+================================================================================
+13. EMPLOYER DASHBOARD MODULES
+================================================================================
+
+* Overview: Displays quick summaries: Active Job Postings, Total Applicants, 
+  Shortlisted candidates, Interview conversions rate. Includes chart displays.
+* Post Job Module: Multi-step job configuration wizard. Allows setting title, 
+  requirements, locations, compensation, expiration dates, custom screening questions.
+* Manage Jobs Module: Grid table of posted jobs. Enables editing details, pausing 
+  intakes, closing listings, deleting records.
+* Applicants Management: Master board grouping applications by job. Shows resumes, 
+  applicant bios, and provides status action buttons.
+* Interview Scheduler: Triggers appointment schedule settings, linking zoom templates 
+  or onsite instructions to verification emails.
+* Settings: Configures corporate profile details, verified address, logos.
+
+
+================================================================================
+14. JOB SEEKER DASHBOARD MODULES
+================================================================================
+
+* Overview: Shows current applications status summary widgets. Lists recommendations.
+* Profile Builder: Interactive resume parses, details inputs, portfolio attachments.
+* Track Applications: Shows status timeline diagrams (Applied -> In Review -> 
+  Interview Scheduled -> Decision).
+* Saved Jobs: Bookmarked listings folder with fast-action Apply buttons.
+* Messaging Hub: Secure direct messaging panel to chat with hiring managers.
+
+
+================================================================================
+15. ADMIN DASHBOARD MODULES
+================================================================================
+
+* Overview: Core key metrics (KPIs): Total Users, Total Revenue, active conversion 
+  rates. Includes system performance logs.
+* User Management: Displays table list of all candidate/employer profiles. 
+  Provides Block/Unblock toggle buttons.
+* Job Moderation: Flags dashboard highlighting reported jobs. Offers direct delete hooks.
+* Taxonomy & CMS Manager: Configures skill lists, category entries, terms edits.
+
+
+================================================================================
+16. SECURITY ARCHITECTURE & THREAT MITIGATION PLAN
+================================================================================
+
+* JSON Web Tokens (JWT): Encrypted using HMAC SHA-256 signatures, short TTLs.
+* Refresh Token Rotation (RTR): Token hashes verified and rotated on every use.
+* Helmet integration: Injects CSP headers blocking third-party frame injections.
+* Rate Limiting: Limits general API routing endpoints to 100 requests per 15 minutes, 
+  and limiting login/register endpoints to 5 calls per minute.
+* Input Validation: Express Joi validators filter query and payload structures 
+  before database updates.
+* XSS Prevention: Sanitizes inputs, escaping HTML brackets using custom filters.
+* NoSQL Injection Sanitization: Middleware strips query signs like `$` and `.` 
+  from input keys using mongo-sanitize.
+* Password Cryptography: Credentials hashed using bcrypt with salt rounds value 12.
+* Cookie Security: Sends refresh tokens with `HttpOnly`, `Secure`, 
+  `SameSite=Strict` flag constraints to protect cookies from theft.
+
+
+================================================================================
+17. RESPONSIVE DESIGN STRATEGY & BREAKPOINTS
+================================================================================
+
+CSS grid structures and flex wrappers adapt automatically using viewport media queries.
+
+--------------------------------------------------------------------------------
+LAYOUT SCHEMES & VIEWPORTS
+--------------------------------------------------------------------------------
+1. Mobile (Viewports up to 480px):
+   - Vertical layouts, full-width buttons, collapsible filter panels, and 
+     hamburger icon menus.
+2. Tablet (Viewports 481px to 1024px):
+   - Grid layout splits into 2-column configurations. Horizontal scrolling elements 
+     adapt to swipeable carousels.
+3. Desktop (Viewports 1025px and up):
+   - Sidebars lock to left, filters panels anchor, charts scale to fill, 
+     header columns display side-by-side.
+
+--------------------------------------------------------------------------------
+CORE COLOR PALETTE & VARIABLES (CSS VARIABLES)
+--------------------------------------------------------------------------------
+```css
+:root {
+  /* HSL Color System */
+  --primary-hue: 220;
+  --primary: hsl(var(--primary-hue), 90%, 56%);
+  --primary-hover: hsl(var(--primary-hue), 90%, 46%);
+  --secondary: hsl(260, 80%, 48%);
+  
+  /* Light Mode Settings */
+  --bg-app: hsl(0, 0%, 98%);
+  --bg-surface: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 90%);
+  --text-main: hsl(220, 15%, 15%);
+  --text-muted: hsl(220, 10%, 45%);
+  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] {
+  /* Dark Mode Settings */
+  --bg-app: hsl(220, 20%, 8%);
+  --bg-surface: hsl(220, 20%, 12%);
+  --border: hsl(220, 15%, 18%);
+  --text-main: hsl(220, 10%, 90%);
+  --text-muted: hsl(220, 8%, 65%);
+  --card-shadow: 0 4px 30px -4px rgba(0, 0, 0, 0.3);
+}
+```
+
+
+================================================================================
+18. PERFORMANCE OPTIMIZATION STRATEGIES
+================================================================================
+
+* Code Splitting & Lazy Loading: Dynamic imports (`React.lazy()`) split pages 
+  into separate build chunks.
+* Database Query Pagination: All listings queries enforce limit-offset offsets 
+  to prevent database performance bottlenecks.
+* Cloudinary Image Compression: Auto-formats image uploads, requesting WebP outputs.
+* Redis / Server Caching: Caches categories tables, skill logs, and homepage metrics.
+* UI Debouncing: Custom hooks wrap search bar keyup routines to delay API calls 
+  until typing pauses.
+* React Memoization: Uses `useMemo()` and `useCallback()` to cache heavy layout 
+  computations and prevent unnecessary component re-renders.
+
+
+================================================================================
+19. DEPLOYMENT ARCHITECTURE & ENVIRONMENT CONFIGURATION
+================================================================================
+
+--------------------------------------------------------------------------------
+FRONTEND DEPLOYMENT (Vercel / Netlify)
+--------------------------------------------------------------------------------
+* Configured using Single Page Application (SPA) redirect routing templates.
+* Auto-builds from main Git branch. Includes bundle optimizations.
+* Production builds compile JSX to vanilla JS files.
+
+--------------------------------------------------------------------------------
+BACKEND DEPLOYMENT (Render / Railway)
+--------------------------------------------------------------------------------
+* Deployed as Node.js process web servers.
+* Environment uses health check monitors `/api/health` to restart processes 
+  automatically if memory bottlenecks occur.
+
+--------------------------------------------------------------------------------
+STORAGE & DATABASE (MongoDB Atlas / Cloudinary)
+--------------------------------------------------------------------------------
+* MongoDB Atlas cluster configured with Replica Sets.
+* Cloudinary hosts all persistent PDF resumes and employer logos.
+
+
+================================================================================
+20. ENVIRONMENT VARIABLES CONFIGURATION
+================================================================================
+
+--------------------------------------------------------------------------------
+BACKEND ENVIRONMENT CONFIG (`backend/.env.example`)
+--------------------------------------------------------------------------------
+```ini
+# Server Setup
+PORT=5000
+NODE_ENV=development
+
+# Database Setup
+MONGODB_URI=mongodb+srv://[username]:[password]@[cluster].mongodb.net/jobboard
+
+# JWT Cryptography
+JWT_ACCESS_SECRET=supersecretaccesskey_change_in_production
+JWT_REFRESH_SECRET=supersecretrefreshkey_change_in_production
+JWT_ACCESS_EXPIRY=15m
+JWT_REFRESH_EXPIRY=7d
+
+# Cloudinary Integration
+CLOUDINARY_CLOUD_NAME=your_cloudinary_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+
+# SMTP Email Settings
+SMTP_HOST=smtp.mailgun.org
+SMTP_PORT=587
+SMTP_USER=postmaster@yourdomain.com
+SMTP_PASS=your_smtp_password
+EMAIL_FROM=JobBoard Pro <noreply@jobboardpro.com>
+
+# Security Configs
+CORS_ORIGIN=http://localhost:3000
+```
+
+--------------------------------------------------------------------------------
+FRONTEND ENVIRONMENT CONFIG (`frontend/.env.example`)
+--------------------------------------------------------------------------------
+```ini
+VITE_API_URL=http://localhost:5000/api
+VITE_SOCKET_URL=http://localhost:5000
+```
+
+
+================================================================================
+21. COMPLETE PROJECT FILE TREE
+================================================================================
+
+The complete, expanded structure of the directory workspace:
+
+```
+JOBBOARD-PRO/
+├── backend/
+│   ├── config/
+│   │   ├── db.js
+│   │   ├── cloudinary.js
+│   │   ├── nodemailer.js
+│   │   └── socket.js
+│   ├── controllers/
+│   │   ├── adminController.js
+│   │   ├── applicationController.js
+│   │   ├── authController.js
+│   │   ├── companyController.js
+│   │   ├── jobController.js
+│   │   ├── notificationController.js
+│   │   └── userController.js
+│   ├── middleware/
+│   │   ├── authMiddleware.js
+│   │   ├── errorMiddleware.js
+│   │   ├── rateLimiter.js
+│   │   ├── roleMiddleware.js
+│   │   ├── security.js
+│   │   └── uploadMiddleware.js
+│   ├── models/
+│   │   ├── Application.js
+│   │   ├── Category.js
+│   │   ├── Company.js
+│   │   ├── Job.js
+│   │   ├── Message.js
+│   │   ├── Notification.js
+│   │   ├── OTP.js
+│   │   ├── Review.js
+│   │   ├── Skill.js
+│   │   ├── Token.js
+│   │   └── User.js
+│   ├── routes/
+│   │   ├── adminRoutes.js
+│   │   ├── applicationRoutes.js
+│   │   ├── authRoutes.js
+│   │   ├── companyRoutes.js
+│   │   ├── jobRoutes.js
+│   │   ├── notificationRoutes.js
+│   │   └── userRoutes.js
+│   ├── services/
+│   │   ├── analyticsService.js
+│   │   ├── cloudinaryService.js
+│   │   ├── emailService.js
+│   │   └── notificationService.js
+│   ├── uploads/
+│   │   └── .gitkeep
+│   ├── utils/
+│   │   ├── generateToken.js
+│   │   └── sendOtp.js
+│   ├── validators/
+│   │   ├── applicationValidator.js
+│   │   ├── authValidator.js
+│   │   └── jobValidator.js
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
+├── frontend/
+│   ├── public/
+│   │   ├── favicon.ico
+│   │   ├── index.html
+│   │   ├── manifest.json
+│   │   └── robots.txt
+│   ├── src/
+│   │   ├── assets/
+│   │   │   ├── icons/
+│   │   │   └── images/
+│   │   ├── components/
+│   │   │   ├── cards/
+│   │   │   │   ├── CompanyCard.css
+│   │   │   │   ├── CompanyCard.jsx
+│   │   │   │   ├── JobCard.css
+│   │   │   │   ├── JobCard.jsx
+│   │   │   │   ├── NotificationCard.css
+│   │   │   │   ├── NotificationCard.jsx
+│   │   │   │   ├── ProfileCard.css
+│   │   │   │   ├── ProfileCard.jsx
+│   │   │   │   ├── StatsCard.css
+│   │   │   │   └── StatsCard.jsx
+│   │   │   ├── charts/
+│   │   │   │   ├── DashboardCharts.css
+│   │   │   │   └── DashboardCharts.jsx
+│   │   │   ├── common/
+│   │   │   │   ├── Breadcrumb.css
+│   │   │   │   ├── Breadcrumb.jsx
+│   │   │   │   ├── Button.css
+│   │   │   │   ├── Button.jsx
+│   │   │   │   ├── Dropdown.css
+│   │   │   │   ├── Dropdown.jsx
+│   │   │   │   ├── Input.css
+│   │   │   │   ├── Input.jsx
+│   │   │   │   ├── Loader.css
+│   │   │   │   ├── Loader.jsx
+│   │   │   │   ├── Modal.css
+│   │   │   │   ├── Modal.jsx
+│   │   │   │   ├── Skeleton.css
+│   │   │   │   ├── Skeleton.jsx
+│   │   │   │   ├── Toast.css
+│   │   │   │   └── Toast.jsx
+│   │   │   ├── forms/
+│   │   │   │   ├── JobPostForm.jsx
+│   │   │   │   ├── LoginForm.jsx
+│   │   │   │   ├── ProfileEditForm.jsx
+│   │   │   │   ├── ResumeUpload.jsx
+│   │   │   │   └── SignupForm.jsx
+│   │   │   └── layout/
+│   │   │       ├── Footer.css
+│   │   │       ├── Footer.jsx
+│   │   │       ├── Navbar.css
+│   │   │       ├── Navbar.jsx
+│   │   │       ├── Sidebar.css
+│   │   │       └── Sidebar.jsx
+│   │   ├── context/
+│   │   │   ├── AuthContext.jsx
+│   │   │   ├── SocketContext.jsx
+│   │   │   └── ThemeContext.jsx
+│   │   ├── hooks/
+│   │   │   ├── useAuth.js
+│   │   │   ├── useDebounce.js
+│   │   │   ├── useFetch.js
+│   │   │   └── useTheme.js
+│   │   ├── pages/
+│   │   │   ├── About/
+│   │   │   │   ├── About.css
+│   │   │   │   └── About.jsx
+│   │   │   ├── Admin/
+│   │   │   │   ├── AdminDashboard.css
+│   │   │   │   └── AdminDashboard.jsx
+│   │   │   ├── Applications/
+│   │   │   │   ├── Applications.css
+│   │   │   │   └── Applications.jsx
+│   │   │   ├── Candidate/
+│   │   │   │   ├── CandidateDashboard.css
+│   │   │   │   └── CandidateDashboard.jsx
+│   │   │   ├── Contact/
+│   │   │   │   ├── Contact.css
+│   │   │   │   └── Contact.jsx
+│   │   │   ├── Employer/
+│   │   │   │   ├── EmployerDashboard.css
+│   │   │   │   └── EmployerDashboard.jsx
+│   │   │   ├── Error/
+│   │   │   │   ├── Error.css
+│   │   │   │   ├── Error404.jsx
+│   │   │   │   ├── Error500.jsx
+│   │   │   │   └── Maintenance.jsx
+│   │   │   ├── FAQ/
+│   │   │   │   ├── FAQ.css
+│   │   │   │   └── FAQ.jsx
+│   │   │   ├── Home/
+│   │   │   │   ├── Home.css
+│   │   │   │   └── Home.jsx
+│   │   │   ├── JobDetails/
+│   │   │   │   ├── JobDetails.css
+│   │   │   │   └── JobDetails.jsx
+│   │   │   ├── Jobs/
+│   │   │   │   ├── Jobs.css
+│   │   │   │   └── Jobs.jsx
+│   │   │   ├── Landing/
+│   │   │   │   ├── Landing.css
+│   │   │   │   └── Landing.jsx
+│   │   │   ├── Notifications/
+│   │   │   │   ├── Notifications.css
+│   │   │   │   └── Notifications.jsx
+│   │   │   ├── Privacy/
+│   │   │   │   ├── Privacy.css
+│   │   │   │   └── Privacy.jsx
+│   │   │   ├── SavedJobs/
+│   │   │   │   ├── SavedJobs.css
+│   │   │   │   └── SavedJobs.jsx
+│   │   │   ├── Search/
+│   │   │   │   ├── Search.css
+│   │   │   │   └── Search.jsx
+│   │   │   ├── Settings/
+│   │   │   │   ├── Settings.css
+│   │   │   │   └── Settings.jsx
+│   │   │   └── Terms/
+│   │   │       ├── Terms.css
+│   │   │       └── Terms.jsx
+│   │   ├── services/
+│   │   │   ├── adminService.js
+│   │   │   ├── api.js
+│   │   │   ├── authService.js
+│   │   │   ├── companyService.js
+│   │   │   ├── jobService.js
+│   │   │   └── userService.js
+│   │   ├── styles/
+│   │   │   ├── animations.css
+│   │   │   ├── global.css
+│   │   │   └── variables.css
+│   │   ├── utils/
+│   │   │   ├── formatDate.js
+│   │   │   ├── formatSalary.js
+│   │   │   └── validators.js
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── .env.example
+│   └── package.json
+├── .gitignore
+└── README.md
+```
+
+
+================================================================================
+22. DEVELOPMENT ROADMAP
+================================================================================
+
+--------------------------------------------------------------------------------
+PHASE 1: PLANNING & DESIGN (Week 1)
+--------------------------------------------------------------------------------
+* Finalize visual guidelines, wireframes, and design layout schemes.
+* Initialize database clusters, setting access credentials.
+
+--------------------------------------------------------------------------------
+PHASE 2: BACKEND FOUNDATION (Weeks 2-3)
+--------------------------------------------------------------------------------
+* Configure express server boilerplate with error middleware.
+* Establish Mongoose schemas, setting validations and compound index strategies.
+* Deploy Nodemailer, Cloudinary storage bindings.
+
+--------------------------------------------------------------------------------
+PHASE 3: FRONTEND SCAFFOLDING & CSS SYSTEM (Week 4)
+--------------------------------------------------------------------------------
+* Configure SPA router pages, setting CSS global layout grids.
+* Implement base elements (`Button`, `Input`, `Dropdown`, `Toast`, `Skeleton`).
+
+--------------------------------------------------------------------------------
+PHASE 4: AUTHENTICATION INTEGRATION (Week 5)
+--------------------------------------------------------------------------------
+* Implement login, signup forms, OTP verify, password reset flows.
+* Build backend token routing logic matching Refresh Token Rotation (RTR).
+* Integrate Route Guard hooks globally in the React Router setup.
+
+--------------------------------------------------------------------------------
+PHASE 5: EMPLOYER MODULES & BUSINESS FLOWS (Weeks 6-7)
+--------------------------------------------------------------------------------
+* Develop Company Profiles onboarding.
+* Build multi-stage Job Posting forms.
+* Build Applicant tracker matrices enabling status updates.
+
+--------------------------------------------------------------------------------
+PHASE 6: JOB SEEKER MODULES & DISCOVERY (Weeks 8-9)
+--------------------------------------------------------------------------------
+* Build search and filters pages, using debounced inputs.
+* Integrate profile builder and resume upload UI.
+* Set bookmarks manager and application tracker page modules.
+
+--------------------------------------------------------------------------------
+PHASE 7: ADMIN CONTROL CENTER (Week 10)
+--------------------------------------------------------------------------------
+* Build analytics charts using aggregations.
+* Program block-unblock modules for moderators.
+* Deploy CMS settings for skills and categories.
+
+--------------------------------------------------------------------------------
+PHASE 8: TESTING & QUALITY ASSURANCE (Week 11)
+--------------------------------------------------------------------------------
+* Execute test suites matching REST API endpoints.
+* Verify security headers using OWASP guidelines.
+* Fix layout bugs using tablet and mobile device viewports.
+
+--------------------------------------------------------------------------------
+PHASE 9: PRODUCTION DEPLOYMENT & LAUNCH (Week 12)
+--------------------------------------------------------------------------------
+* Configure production environment configurations on Railway/Vercel/Atlas.
+* Build caching layers.
+* Launch platform.
+
+
+================================================================================
+23. TESTING STRATEGY
+================================================================================
+
+1. Unit Testing:
+   - Target: Helper libraries (`formatDate.js`, validations filters), custom 
+     middleware controls.
+   - Tool: Jest.
+
+2. Integration & API Testing:
+   - Target: REST endpoints routing, body parameter validations, CRUD operations.
+   - Tool: Supertest matching Jest assertion libraries.
+
+3. End-to-End UI Testing:
+   - Target: User flows: Signup -> Email Verification -> Profile setup -> 
+     Job Post -> Application.
+   - Tool: Playwright.
+
+4. Security Auditing:
+   - Target: Token injection tests, script injection validation, CSRF protections.
+   - Tool: OWASP ZAP scanner.
+
+
+================================================================================
+24. FUTURE FEATURES EXPANSION BLUEPRINT
+================================================================================
+
+* AI Resume Optimizer: Parser reviewing bullet layouts, suggesting improvements 
+  based on target job keywords.
+* AI Job Recommendation Engine: Collaborative filtering matching user experiences 
+  to posted jobs lists.
+* Realtime Chat System: Socket-based instant messenger enabling interview scheduling.
+* Payment Integrations: Stripe API setup facilitating subscription payments for 
+  featured corporate profiles.
+
+================================================================================
+                           END OF ARCHITECTURE PLAN
+================================================================================

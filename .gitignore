@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+jspm_packages/
+web_modules/
+
+# Environment configurations
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.serverless/
+
+# Editor and IDE configs
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS temporary files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Upload directories
+backend/uploads/*
+!backend/uploads/.gitkeep
